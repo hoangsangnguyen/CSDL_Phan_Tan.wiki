@@ -51,3 +51,15 @@ AS
 		
 		RETURN 0
 ```
+
+# sp_KiemTraTenLop
+```
+CREATE PROCEDURE [dbo].[sp_KiemTraTenLop] @TENLOP NVARCHAR(255)
+AS
+	 if exists(select TENLOP from LOP where TENLOP =@TENLOP)
+		 RETURN 1
+	else if exists(select TENLOP from LINK_QLDSV.QLDSV.dbo.LOP where TENLOP =@TENLOP)
+		 RETURN 1
+	else
+		 RETURN 0
+```
