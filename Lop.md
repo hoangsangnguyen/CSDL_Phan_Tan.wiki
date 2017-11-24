@@ -1,6 +1,6 @@
 # sp_TIMLOP
 ```
-ALTER procedure [dbo].[sp_TIMLOP]
+CREATE procedure [dbo].[sp_TIMLOP]
   @X NVARCHAR(255)
 AS
 	 if exists(select MALOP from LOP where MALOP =@X)
