@@ -18,3 +18,10 @@ AS
 				END
 		END
 ```
+
+# sp_LayDsSinhVienTheoLop
+```
+CREATE PROCEDURE [dbo].[sp_LayDsSinhVienTheoLop] @MaLop NVARCHAR(255)
+AS
+	SELECT * FROM dbo.SINHVIEN WHERE MALOP = @MaLop
+```    
