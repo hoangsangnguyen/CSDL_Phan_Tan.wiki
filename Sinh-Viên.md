@@ -38,3 +38,25 @@ CREATE PROCEDURE [dbo].[sp_LayDsSinhVienTheoLop] @MaLop NVARCHAR(255)
 AS
 	SELECT * FROM dbo.SINHVIEN WHERE MALOP = @MaLop
 ```    
+# sp_DanhSachSinhVienTheoLop_Update
+```
+CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Update] (@MASV NCHAR(8),
+@HO	NVARCHAR(40),
+@TEN NVARCHAR(10),
+@PHAI BIT,
+@NGAYSINH DATETIME,
+@NOISINH NVARCHAR(40),
+@DIACHI NVARCHAR(80),
+@NGHIHOC BIT
+)
+AS
+	UPDATE dbo.SINHVIEN
+	Set	HO = @HO,
+	    TEN = @TEN,
+	    PHAI = @PHAI,
+	    NGAYSINH  = @NGAYSINH,
+	    NOISINH = @NOISINH,
+	    DIACHI = @DIACHI,
+	    NGHIHOC = @NGHIHOC
+	WHERE MASV = @MASV
+```
