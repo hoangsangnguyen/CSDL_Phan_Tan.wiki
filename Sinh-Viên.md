@@ -98,3 +98,16 @@ AS
 	    NGHIHOC = @NGHIHOC
 	WHERE MASV = @MASV
 ```
+# sp_DanhSachSinhVienTheoLop_Delete
+```
+CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Delete] 
+@MASV NCHAR(8)
+AS
+	IF (EXISTS( SELECT 1 FROM dbo.SINHVIEN WHERE MASV = @MASV))
+	BEGIN
+		DELETE FROM dbo.SINHVIEN WHERE MASV = @MASV
+		RETURN 1
+	END
+
+	RETURN 0
+```
