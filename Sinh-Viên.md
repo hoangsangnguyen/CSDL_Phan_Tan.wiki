@@ -34,9 +34,13 @@ AS
 
 # sp_LayDsSinhVienTheoLop
 ```
-CREATE PROCEDURE [dbo].[sp_LayDsSinhVienTheoLop] @MaLop NVARCHAR(255)
+ALTER PROCEDURE [dbo].[sp_LayDsSinhVienTheoLop] @MaLop NVARCHAR(255)
 AS
-	SELECT * FROM dbo.SINHVIEN WHERE MALOP = @MaLop
+	IF (EXISTS(SELECT 1 FROM dbo.LOP WHERE MALOP = @MaLop))
+		SELECT * FROM dbo.SINHVIEN WHERE MALOP = @MaLop
+    ELSE IF (EXISTS(SELECT 1 FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MaLop))
+		SELECT * FROM LINK_QLDSV.QLDSV.dbo.SINHVIEN WHERE MALOP = @MaLop
+		
 ```
 # sp_DanhSachSinhVienTheoLop_Insert
 ```
