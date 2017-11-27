@@ -1,7 +1,7 @@
 # sp_TIMMONHOC
 ```
 CREATE procedure [dbo].[sp_TIMMONHOC]
-  @X NVARCHAR(255)
+  @X NVARCHAR(10)
 AS
 	 if exists(select MAMH from MONHOC where MAMH =@X)
 		 RETURN 1
@@ -11,7 +11,7 @@ AS
 
 # sp_KiemTraTenMonHoc
 ```
-CREATE PROCEDURE [dbo].[sp_KiemTraTenMonHoc] @TENMH NVARCHAR(255)
+CREATE PROCEDURE [dbo].[sp_KiemTraTenMonHoc] @TENMH NVARCHAR(50)
 AS
 	if exists(select TENMH from MONHOC where TENMH  = @TENMH)
 		 RETURN 1
@@ -22,7 +22,7 @@ AS
 # sp_KiemTraMonHocTonTaiDiem
 ```
 Create procedure [dbo].[sp_KiemTraMonHocTonTaiDiem]
-  @MAMH NVARCHAR(255)
+  @MAMH NVARCHAR(10)
 AS
 	if exists(select MAMH from dbo.DIEM where MAMH =@MAMH)
 		RETURN 1
@@ -33,8 +33,8 @@ AS
 # sp_InsertMonHoc
 ```
 CREATE PROCEDURE [dbo].[sp_InsertMonHoc]
-@MAMH NVARCHAR(255),
-@TENMH NVARCHAR(255)
+@MAMH NVARCHAR(10),
+@TENMH NVARCHAR(50)
 
 AS
 	 if exists(select MAMH from MONHOC where MAMH =@MAMH)
@@ -45,4 +45,17 @@ AS
 		VALUES  (@MAMH, @TENMH)
 	
 	RETURN 1
+```
+
+# sp_UndoHieuChinhMonHoc
+```
+CREATE PROCEDURE [dbo].[sp_UndoHieuChinhMonHoc] 
+(@MAMH NCHAR(10), @TENMH NVARCHAR(50))
+AS
+	IF (EXISTS(SELECT 1 FROM dbo.MONHOC WHERE MAMH  = @MAMH))
+	BEGIN
+		UPDATE dbo.MONHOC
+		SET TENMH = @TENMH
+		WHERE MAMH = @MAMH
+    END
 ```
