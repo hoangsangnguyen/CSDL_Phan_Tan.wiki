@@ -59,3 +59,12 @@ AS
 		WHERE MAMH = @MAMH
     END
 ```
+
+# sp_UndoThemMonHoc
+```
+CREATE PROCEDURE [dbo].[sp_UndoThemMonHoc] @MAMH NVARCHAR(10)
+AS
+	IF (EXISTS(SELECT 1 FROM dbo.MONHOC WHERE MAMH = @MAMH))
+		DELETE FROM dbo.MONHOC WHERE MAMH = @MAMH
+	
+```
