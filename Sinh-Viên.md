@@ -108,7 +108,7 @@ AS
 
 # sp_DanhSachSinhVienTheoLop_Update
 ```
-ALTER PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Update] (@MASV NCHAR(8),
+CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Update] (@MASV NCHAR(8),
 @HO	NVARCHAR(40),
 @TEN NVARCHAR(10),
 @PHAI BIT,
