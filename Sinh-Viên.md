@@ -108,10 +108,9 @@ AS
 
 # sp_DanhSachSinhVienTheoLop_Update
 ```
-CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Insert] (@MASV NCHAR(8),
+ALTER PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Update] (@MASV NCHAR(8),
 @HO	NVARCHAR(40),
 @TEN NVARCHAR(10),
-@MALOP NVARCHAR(8),
 @PHAI BIT,
 @NGAYSINH DATETIME,
 @NOISINH NVARCHAR(40),
@@ -119,54 +118,15 @@ CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Insert] (@MASV NCHAR(8),
 @NGHIHOC BIT
 )
 AS
-	IF (EXISTS(SELECT 1 FROM dbo.LOP WHERE MALOP = @MALOP))
-	BEGIN
-		INSERT INTO dbo.SINHVIEN 
-				( MASV ,
-				  HO ,
-				  TEN ,
-				  MALOP,
-				  PHAI ,
-				  NGAYSINH ,
-				  NOISINH ,
-				  DIACHI ,
-				  NGHIHOC
-				)
-		VALUES  ( @MASV , -- MASV - nchar(8)
-				  @HO , -- HO - nvarchar(40)
-				  @TEN , -- TEN - nvarchar(10)
-				  @MALOP,  -- MALOP - nchar(8)
-				  @PHAI , -- PHAI - bit
-				  @NGAYSINH , -- NGAYSINH - datetime
-				  @NOISINH , -- NOISINH - nvarchar(40)
-				  @DIACHI , -- DIACHI - nvarchar(80)
-				  @NGHIHOC -- NGHIHOC - bit
-				)
-	END
-	ELSE IF (EXISTS(SELECT 1 FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MALOP))
-	BEGIN
-		INSERT INTO LINK_QLDSV.QLDSV.dbo.SINHVIEN 
-					( MASV ,
-					  HO ,
-					  TEN ,
-					  MALOP,
-					  PHAI ,
-					  NGAYSINH ,
-					  NOISINH ,
-					  DIACHI ,
-					  NGHIHOC
-					)
-			VALUES  ( @MASV , -- MASV - nchar(8)
-					  @HO , -- HO - nvarchar(40)
-					  @TEN , -- TEN - nvarchar(10)
-					  @MALOP,  -- MALOP - nchar(8)
-					  @PHAI , -- PHAI - bit
-					  @NGAYSINH , -- NGAYSINH - datetime
-					  @NOISINH , -- NOISINH - nvarchar(40)
-					  @DIACHI , -- DIACHI - nvarchar(80)
-					  @NGHIHOC -- NGHIHOC - bit
-					)
-	END
+	UPDATE dbo.SINHVIEN
+	Set	HO = @HO,
+	    TEN = @TEN,
+	    PHAI = @PHAI,
+	    NGAYSINH  = @NGAYSINH,
+	    NOISINH = @NOISINH,
+	    DIACHI = @DIACHI,
+	    NGHIHOC = @NGHIHOC
+	WHERE MASV = @MASV
 ```
 # sp_DanhSachSinhVienTheoLop_Delete
 ```
