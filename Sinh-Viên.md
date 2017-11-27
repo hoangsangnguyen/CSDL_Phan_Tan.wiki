@@ -44,8 +44,7 @@ AS
 ```
 # sp_DanhSachSinhVienTheoLop_Insert
 ```
-CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Insert]
-(@MASV NCHAR(8),
+CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Insert] (@MASV NCHAR(8),
 @HO	NVARCHAR(40),
 @TEN NVARCHAR(10),
 @MALOP NVARCHAR(8),
@@ -56,27 +55,54 @@ CREATE PROCEDURE [dbo].[sp_DanhSachSinhVienTheoLop_Insert]
 @NGHIHOC BIT
 )
 AS
-	INSERT INTO dbo.SINHVIEN 
-	        ( MASV ,
-	          HO ,
-	          TEN ,
-			  MALOP,
-	          PHAI ,
-	          NGAYSINH ,
-	          NOISINH ,
-	          DIACHI ,
-	          NGHIHOC
-	        )
-	VALUES  ( @MASV , -- MASV - nchar(8)
-	          @HO , -- HO - nvarchar(40)
-	          @TEN , -- TEN - nvarchar(10)
-			  @MALOP,  -- MALOP - nchar(8)
-	          @PHAI , -- PHAI - bit
-	          @NGAYSINH , -- NGAYSINH - datetime
-	          @NOISINH , -- NOISINH - nvarchar(40)
-	          @DIACHI , -- DIACHI - nvarchar(80)
-	          @NGHIHOC -- NGHIHOC - bit
-	        )
+	IF (EXISTS(SELECT 1 FROM dbo.LOP WHERE MALOP = @MALOP))
+	BEGIN
+		INSERT INTO dbo.SINHVIEN 
+				( MASV ,
+				  HO ,
+				  TEN ,
+				  MALOP,
+				  PHAI ,
+				  NGAYSINH ,
+				  NOISINH ,
+				  DIACHI ,
+				  NGHIHOC
+				)
+		VALUES  ( @MASV , -- MASV - nchar(8)
+				  @HO , -- HO - nvarchar(40)
+				  @TEN , -- TEN - nvarchar(10)
+				  @MALOP,  -- MALOP - nchar(8)
+				  @PHAI , -- PHAI - bit
+				  @NGAYSINH , -- NGAYSINH - datetime
+				  @NOISINH , -- NOISINH - nvarchar(40)
+				  @DIACHI , -- DIACHI - nvarchar(80)
+				  @NGHIHOC -- NGHIHOC - bit
+				)
+	END
+	ELSE IF (EXISTS(SELECT 1 FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MALOP))
+	BEGIN
+		INSERT INTO LINK_QLDSV.QLDSV.dbo.SINHVIEN 
+					( MASV ,
+					  HO ,
+					  TEN ,
+					  MALOP,
+					  PHAI ,
+					  NGAYSINH ,
+					  NOISINH ,
+					  DIACHI ,
+					  NGHIHOC
+					)
+			VALUES  ( @MASV , -- MASV - nchar(8)
+					  @HO , -- HO - nvarchar(40)
+					  @TEN , -- TEN - nvarchar(10)
+					  @MALOP,  -- MALOP - nchar(8)
+					  @PHAI , -- PHAI - bit
+					  @NGAYSINH , -- NGAYSINH - datetime
+					  @NOISINH , -- NOISINH - nvarchar(40)
+					  @DIACHI , -- DIACHI - nvarchar(80)
+					  @NGHIHOC -- NGHIHOC - bit
+					)
+	END
 
 ```    
 
