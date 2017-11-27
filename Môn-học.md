@@ -18,3 +18,14 @@ AS
 	else
 		 RETURN 0
 ```
+
+# sp_KiemTraMonHocTonTaiDiem
+```
+Create procedure [dbo].[sp_KiemTraMonHocTonTaiDiem]
+  @MAMH NVARCHAR(255)
+AS
+	if exists(select MAMH from dbo.DIEM where MAMH =@MAMH)
+		RETURN 1
+	else
+		RETURN 0
+```
