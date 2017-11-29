@@ -16,3 +16,33 @@ AS
 		LEFT OUTER JOIN (SELECT DIEM AS Diem, MASV from LINK_QLDSV.QLDSV.dbo.DIEM WHERE LAN = @lan AND MAMH = @maMH) b
 			ON a.MASV = b.MASV 
 ```
+
+# sp_InsertAndUpdateDiem
+```
+ALTER PROCEDURE [dbo].[sp_InsertAndUpdateDiem]
+@table_temp dbo.DIEM_UPDATE READONLY,
+@maKhoa NCHAR(8)
+AS
+	DECLARE @s NVARCHAR(100)
+	DECLARE @MyTableVar table(  
+		MASV NCHAR(8) NOT NULL,  
+		MAMH NCHAR(8) NOT NULL,  
+		LAN SMALLINT NOT NULL,  
+		DIEM FLOAT);  
+	
+	INSERT INTO @MyTableVar
+	        ( MASV, MAMH, LAN, DIEM )
+	SELECT MASV, MAMH, LAN, DIEM FROM @table_temp 
+	UNION
+	SELECT MASV, MAMH, LAN, DIEM from dbo.DIEM	 
+		WHERE ( rtrim(MASV) + RTRIM(MAMH) + ' ' + RTRIM(TRY_CONVERT(NVARCHAR(8),LAN))) NOT IN 
+		(SELECT (rtrim(MASV) + RTRIM(MAMH) + ' ' + RTRIM(TRY_CONVERT(NVARCHAR(8),LAN))) FROM @table_temp)
+	
+	DELETE FROM dbo.DIEM
+	INSERT INTO dbo.DIEM
+	        ( MASV, MAMH, LAN, DIEM )
+	SELECT MASV, MAMH, LAN, DIEM FROM  @MyTableVar
+
+	SELECT * FROM dbo.DIEM
+
+```
