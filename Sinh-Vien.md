@@ -160,3 +160,15 @@ AS
 	END
 	RETURN 0
 ```
+
+# sp_KiemTraMaSV
+```
+CREATE PROCEDURE [dbo].[sp_KiemTraMaSV] @MASV NVARCHAR(255)
+AS
+	 if exists(select MASV from dbo.SINHVIEN WHERE MASV =@MASV)
+		 RETURN 1
+	else if exists(select MASV from LINK_QLDSV.QLDSV.dbo.SINHVIEN WHERE MASV = @MASV)
+		 RETURN 1
+	else
+		 RETURN 0
+```
