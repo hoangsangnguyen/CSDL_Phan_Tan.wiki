@@ -37,19 +37,15 @@ AS
 
 # sp_KiemTraLopTonTaiSinhVien
 ```
-ALTER procedure [dbo].[sp_KiemTraLopTonTaiSinhVien]
+CREATE procedure [dbo].[sp_KiemTraLopTonTaiSinhVien]
   @MALOP NVARCHAR(255)
 AS
-	 if exists(select MALOP from dbo.SINHVIEN where MALOP =@MALOP)
-		 --BEGIN
-   --			SELECT TENLOP, TENKH=
-			--	(Select TENKH from KHOA
-			--	where MAKH = (select MAKH from LOP WHERE MALOP = @X))
-			--FROM LOP WHERE MALOP = @X
-		 --END
+	if exists(select MALOP from dbo.SINHVIEN where MALOP =@MALOP)
 		RETURN 1
-		
-		RETURN 0
+	ELSE IF (EXISTS(SELECT MALOP FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MALOP))
+		RETURN 1
+
+	RETURN 0
 ```
 
 # sp_KiemTraTenLop
