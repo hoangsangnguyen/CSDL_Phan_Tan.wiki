@@ -1,6 +1,6 @@
 # sp_InDanhSachSinhVien
 ```
-ALTER procedure [dbo].[sp_InDanhSachSinhVien]
+CREATE procedure [dbo].[sp_InDanhSachSinhVien]
 @MALOP NVARCHAR(10)
 AS
 Begin
