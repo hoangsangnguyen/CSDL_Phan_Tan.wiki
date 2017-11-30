@@ -19,6 +19,16 @@ AS
 
 # sp_InsertAndUpdateDiem
 ```
+/*
+-- Run this code first, then comment and run the code below
+CREATE TYPE DIEM_UPDATE AS TABLE
+(
+	MANV NCHAR(8) NOT NULL,
+	MAMH NCHAR(8) NOT NULL,
+	LAN SMALLINT NOT NULL,
+	DIEM FLOAT
+)
+*/
 ALTER PROCEDURE [dbo].[sp_InsertAndUpdateDiem]
 @table_temp dbo.DIEM_UPDATE READONLY,
 @maKhoa NCHAR(8)
