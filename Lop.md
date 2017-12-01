@@ -19,20 +19,40 @@ CREATE PROCEDURE [dbo].[sp_InsertLop]
 @maKH NVARCHAR(255)
 
 AS
-	 if exists(select MALOP from LOP where MALOP =@MALOP)
-		 RETURN 0
-	else if exists(select MALOP from LINK_QLDSV.QLDSV.dbo.LOP where MALOP =@maLop)
-		 RETURN 0
-	else
+	DECLARE @t INT
+	EXEC @t = [dbo].[sp_KiemTraTenLop] @TENLOP = @tenLop  -- nvarchar(40)
+	
+	if (exists(select MALOP from LOP where MALOP =@MALOP)
+		OR @t = 0)
+		 RETURN 1
+	else if (exists(select MALOP from LINK_QLDSV.QLDSV.dbo.LOP where MALOP =@maLop)
+				OR @t = 0)
+		 RETURN 1
+	ELSE IF exists(select MAKH from dbo.KHOA where MAKH = @maKH)
+	BEGIN
 		INSERT INTO dbo.LOP
 		        ( MALOP, TENLOP, MAKH)
 		VALUES  ( @maLop, -- MALOP - nchar(8)
 		          @tenLop, -- TENLOP - nvarchar(40)
 		          @maKH -- MAKH - nchar(8)
 		          )
+		
+		SELECT MALOP, TENLOP, MAKH FROM dbo.LOP WHERE MALOP = @maLop
 	
-	RETURN 1
+	END	
+	ELSE
+	BEGIN
+		INSERT INTO LINK_QLDSV.QLDSV.dbo.LOP
+		        ( MALOP, TENLOP, MAKH)
+		VALUES  ( @maLop, -- MALOP - nchar(8)
+		          @tenLop, -- TENLOP - nvarchar(40)
+		          @maKH -- MAKH - nchar(8)
+		          )
 
+		SELECT MALOP, TENLOP, MAKH FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @maLop
+		
+	END
+	RETURN 0
 ```
 
 # sp_KiemTraLopTonTaiSinhVien
@@ -55,12 +75,14 @@ AS
 	 if exists(select TENLOP from LOP where TENLOP = @TENLOP)
 	 BEGIN	
 		 SELECT TENLOP FROM dbo.LOP WHERE TENLOP = @TENLOP
+                 RETURN 0
 	 END
                  
 	 ELSE if exists(select TENLOP from LINK_QLDSV.QLDSV.dbo.LOP where TENLOP = @TENLOP)
 	 BEGIN
-	 	 SELECT TENLOP FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE TENLOP = @TENLOP
-	 END
+	 	SELECT TENLOP FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE TENLOP = @TENLOP
+	        RETURN 0
+         END
 		RETURN 1
 ```
 # sp_UndoHieuChinh
