@@ -50,14 +50,18 @@ AS
 
 # sp_KiemTraTenLop
 ```
-CREATE PROCEDURE [dbo].[sp_KiemTraTenLop] @TENLOP NVARCHAR(255)
+CREATE PROCEDURE [dbo].[sp_KiemTraTenLop] @TENLOP NVARCHAR(40)
 AS
-	 if exists(select TENLOP from LOP where TENLOP =@TENLOP)
-		 RETURN 1
-	else if exists(select TENLOP from LINK_QLDSV.QLDSV.dbo.LOP where TENLOP =@TENLOP)
-		 RETURN 1
-	else
-		 RETURN 0
+	 if exists(select TENLOP from LOP where TENLOP = @TENLOP)
+	 BEGIN	
+		 SELECT TENLOP FROM dbo.LOP WHERE TENLOP = @TENLOP
+	 END
+                 
+	 ELSE if exists(select TENLOP from LINK_QLDSV.QLDSV.dbo.LOP where TENLOP = @TENLOP)
+	 BEGIN
+	 	 SELECT TENLOP FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE TENLOP = @TENLOP
+	 END
+		RETURN 1
 ```
 # sp_UndoHieuChinh
 ```
