@@ -14,7 +14,8 @@ End
 ```
 
 # sp_InPhieuDiemCaNhan
-ALTER PROCEDURE [dbo].[sp_InPhieuDiemCaNhan]
+```
+CREATE PROCEDURE [dbo].[sp_InPhieuDiemCaNhan]
 @MASV char(8)
 as
 if exists(select MASV from DIEM where MASV = @MASV)
@@ -31,3 +32,4 @@ from (select MASV = @MASV ,MAMH, MAX(DIEM) as maxDIEM from LINK_QLDSV.QLDSV.dbo.
 where  x.MAMH = MONHOC.MAMH 
 order by TENMH
 END
+```
