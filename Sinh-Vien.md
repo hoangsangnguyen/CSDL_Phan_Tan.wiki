@@ -172,3 +172,14 @@ AS
 	else
 		 RETURN 0
 ```
+
+# sp_TimSinhVienTheoMa
+```
+ALTER procedure [dbo].[sp_TimSinhVienTheoMa]
+  @MASV NVARCHAR(10)
+AS
+	if exists(select HO, TEN from dbo.SINHVIEN where MASV =  @MASV)
+		select HO, TEN from dbo.SINHVIEN where MASV =  @MASV
+	ELSE IF (EXISTS(SELECT  HO, TEN  FROM LINK_QLDSV.QLDSV.dbo.SINHVIEN WHERE MASV = @MASV))
+		SELECT  HO, TEN  FROM LINK_QLDSV.QLDSV.dbo.SINHVIEN WHERE MASV = @MASV
+```
