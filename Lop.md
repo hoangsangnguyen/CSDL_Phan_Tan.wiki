@@ -1,11 +1,11 @@
 # sp_TIMLOP
 ```
 CREATE procedure [dbo].[sp_TIMLOP]
-  @X NVARCHAR(255)
+  @MALOP NVARCHAR(255)
 AS
-	 if exists(select MALOP from LOP where MALOP =@X)
+	 if exists(select MALOP from LOP where MALOP = @MALOP)
 		 RETURN 1
-	else if exists(select MALOP from LINK_QLDSV.QLDSV.dbo.LOP where MALOP =@X)
+	else if exists(select MALOP from LINK_QLDSV.QLDSV.dbo.LOP where MALOP = @MALOP)
 		 RETURN 1
 	else
 		 RETURN 0
