@@ -26,39 +26,44 @@ END
 # sp_TaoTaiKhoan
 
 ```
-ALTER PROC [dbo].[sp_TaoTaiKhoan]
-	@LGNAME VARCHAR(50),
-	@PASS VARCHAR(50),
-	@USERNAME INT,
-	@ROLE VARCHAR(50)
+CREATE PROCEDURE [dbo].[sp_TaoTaiKhoan] @LGNAME VARCHAR(50),
+  @PASS VARCHAR(50),
+  @USERNAME VARCHAR(50),
+  @ROLE VARCHAR(50)
 AS
-BEGIN
   DECLARE @RET INT
-  EXEC @RET= sys.sp_addlogin @LGNAME, @PASS,'QLDSV'                     
-
-  IF (@RET =1)  -- LOGIN NAME BI TRUNG
+  EXEC @RET= SP_ADDLOGIN @LGNAME, @PASS,'QLDSV'
+   EXEC @RET= SP_DEFAULTDB @LGNAME, 'QLDSV'
+  IF (@RET = 1)  -- LOGIN NAME BI TRUNG
      RETURN 1
 
-  EXEC @RET= sys.sp_grantdbaccess @LGNAME, @USERNAME
+  EXEC @RET= SP_GRANTDBACCESS @LGNAME, @USERNAME
   IF (@RET =1)  -- USER  NAME BI TRUNG
   BEGIN
-       EXEC sys.sp_droplogin @LGNAME
+       EXEC SP_DROPLOGIN @LGNAME
        RETURN 2
   END
-  EXEC sp_addrolemember @ROLE, @USERNAME
+  IF(@ROLE ='PGV')
+  BEGIN
+  EXEC sp_addsrvrolemember @LGNAME ,'sysadmin'
+  EXEC sp_addsrvrolemember @LGNAME ,'SecurityAdmin'
+  EXEC sp_addsrvrolemember @LGNAME ,'DBCreator'
+  EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  EXEC sp_addrolemember 'PGV', @USERNAME
+  END
+  ELSE IF(@ROLE='KHOA')
+  BEGIN
+	EXEC sp_addrolemember 'KHOA', @USERNAME
+	EXEC sp_addsrvrolemember @LGNAME ,'sysadmin'
+	EXEC sp_addsrvrolemember @LGNAME ,'SecurityAdmin'
+	EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  END
+  ELSE IF(@ROLE='USER')
+  BEGIN
+	EXEC sp_addrolemember 'USER', @USERNAME
+	EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  END
 
-  IF @ROLE= 'PGV' 
-	BEGIN
-		EXEC sp_addsrvrolemember @LGNAME, 'sysadmin'
-		EXEC sp_addsrvrolemember @LGNAME, 'SecurityAdmin'
-	END
-
-  IF @ROLE= 'KHOA'
-	BEGIN 
-		EXEC sp_addsrvrolemember @LGNAME, 'SecurityAdmin'
-	END
-RETURN 0 --thanh cong
-END
 ```
 
 # sp_LayDsGiaoVienTheoTenKhoa
