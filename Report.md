@@ -15,21 +15,22 @@ End
 
 # sp_InPhieuDiemCaNhan
 ```
-CREATE PROCEDURE [dbo].[sp_InPhieuDiemCaNhan]
+Create PROCEDURE [dbo].[sp_InPhieuDiemCaNhan]
 @MASV char(8)
 as
 if exists(select MASV from DIEM where MASV = @MASV)
 BEGIN
 select TENMH, maxDIEM 
-from (select MASV = @MASV ,MAMH, MAX(DIEM) as maxDIEM from DIEM GROUP BY MAMH,MASV) as x, MONHOC
-where x.MAMH = MONHOC.MAMH 
+from (select MASV ,MAMH, MAX(DIEM) as maxDIEM from DIEM GROUP BY MAMH,MASV) as x, MONHOC
+where MASV = @MASV and x.MAMH = MONHOC.MAMH 
 order by TENMH
 END
 else if exists(select MASV from LINK_QLDSV.QLDSV.dbo.DIEM where MASV = @MASV)
 BEGIN
 select TENMH, maxDIEM 
-from (select MASV = @MASV ,MAMH, MAX(DIEM) as maxDIEM from LINK_QLDSV.QLDSV.dbo.DIEM group by MAMH,MASV) as x, LINK_QLDSV.QLDSV.dbo.MONHOC 
-where  x.MAMH = MONHOC.MAMH 
+from (select MASV, MAMH, MAX(DIEM) as maxDIEM from LINK_QLDSV.QLDSV.dbo.DIEM group by MAMH,MASV) as x, LINK_QLDSV.QLDSV.dbo.MONHOC 
+where  MASV = @MASV and  x.MAMH = MONHOC.MAMH 
 order by TENMH
 END
+
 ```
