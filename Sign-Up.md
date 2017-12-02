@@ -60,3 +60,24 @@ BEGIN
 RETURN 0 --thanh cong
 END
 ```
+
+# sp_LayDsGiaoVienTheoTenKhoa
+```
+Create PROCEDURE [dbo].[sp_LayDsGiaoVienTheoTenKhoa] @TenKhoa NVARCHAR(50)
+AS
+	DECLARE @maKhoa NVARCHAR(10)
+	SET @maKhoa = (SELECT dbo.KHOA.MAKH FROM dbo.KHOA WHERE TENKH = @TenKhoa)
+	PRINT @maKhoa
+	IF (@maKhoa IS NOT NULL and @maKhoa <> '')
+		BEGIN
+			SELECT dbo.GIAOVIEN.MAGV, dbo.GIAOVIEN.TEN FROM dbo.GIAOVIEN WHERE MAKH = @maKhoa
+		END
+	ELSE
+		BEGIN
+			SET @maKhoa = (SELECT MAKH FROM LINK_QLDSV.QLDSV.dbo.KHOA WHERE TENKH = @TenKhoa)
+            IF (@maKhoa IS NOT NULL and @maKhoa <> '')
+				BEGIN
+					SELECT MAGV, TEN FROM LINK_QLDSV.QLDSV.dbo.GIAOVIEN WHERE MAKH = @maKhoa
+				END
+		END
+```
