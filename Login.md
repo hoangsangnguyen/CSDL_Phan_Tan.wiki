@@ -1,6 +1,13 @@
-SP_DANGNHAP
-
-CREATE PROC [dbo].[SP_DANGNHAP]
+# SP_DANGNHAP
+```
+USE [QLDSV]
+GO
+/****** Object:  StoredProcedure [dbo].[SP_DANGNHAP]    Script Date: 12/2/2017 8:51:30 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROC [dbo].[SP_DANGNHAP]
 @TENLOGIN NVARCHAR (50)
 AS
 DECLARE @TENUSER NVARCHAR(50)
@@ -15,3 +22,4 @@ SELECT @TENUSER=NAME FROM sys.sysusers WHERE sid = SUSER_SID(@TENLOGIN)
                    WHERE MEMBERUID= (SELECT UID FROM sys.sysusers 
                                       WHERE NAME=@TENUSER))
 
+```
