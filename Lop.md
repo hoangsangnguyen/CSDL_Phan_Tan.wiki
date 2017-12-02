@@ -114,3 +114,22 @@ AS
 	ELSE IF (EXISTS(SELECT 1 FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MALOP))
 		DELETE FROM LINK_QLDSV.QLDSV.dbo.LOP WHERE MALOP = @MALOP
 ```
+
+# sp_LayMaKhoaTheoTenKhoa
+```
+CREATE PROCEDURE [dbo].[sp_LayMaKhoaTheoTenKhoa]
+@TENKHOA nchar(40)
+AS
+	if exists(select MAKH from dbo.KHOA where TENKH = @TENKHOA)
+	BEGIN
+		select MAKH from dbo.KHOA where TENKH = @TENKHOA
+		RETURN 1
+	END
+	else if exists(select MAKH from LINK_QLDSV.QLDSV.dbo.KHOA WHERE TENKH = @TENKHOA)
+	BEGIN
+		select MAKH from LINK_QLDSV.QLDSV.dbo.KHOA where TENKH = @TENKHOA		
+		RETURN 1
+	END
+
+	RETURN 0		
+```
