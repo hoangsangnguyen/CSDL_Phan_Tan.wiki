@@ -15,8 +15,7 @@ End
 
 # sp_InPhieuDiemCaNhan
 ```
-Create PROCEDURE [dbo].[sp_InPhieuDiemCaNhan]
-@MASV char(8)
+ALTER PROCEDURE [dbo].[sp_InPhieuDiemCaNhan] @MASV char(8)
 as
 if exists(select MASV from DIEM where MASV = @MASV)
 BEGIN
